@@ -410,6 +410,8 @@
   },
   "total_benchmark_wall_sec": 7.571,
   "sha256_manifest": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/test.yml": "891164339b1bd42cf4629c1c92132d1cb01fbcc6457a2c425aac8a85c60cb7f2",
     ".gitignore": "682c33cab63796cbd54f93dff681c67171959ea7fb5d8723e558c603b2a54b0f",
     "__init__.py": "7021ca6403a8e7534787cc5ebd3e2b51892c20b0683dfa6cf5bf18dc1a3b15b1",
     "dual_commit_runtime.py": "e729e5a9a218540d68706a42185f3671c416f933a1aa82abcf22c2790617af3e",
@@ -417,8 +419,8 @@
     "hybrid_sla_router.py": "9a05ae7bb8f8d6bd9b4f1b093e81656ecbc601eae279badf9afb3876d4b72deb",
     "LICENSE": "7e044dd520c3ee7ce644ec1d7c2221cd828bbc6041cf38a2e76f1b72843c40bc",
     "pyproject.toml": "9dedad42e6969cf79c47096cc95f66855f0414165d7510e861d0711e49722995",
-    "README.md": "d6cea325f94882f387623e2b1b03a9b2630d5a470002c5f079365244df73f3ba",
-    "run_pillar2_benchmarks.py": "3b3b2c966e912faf765f71ccc42565de0c06c58e6a0091ae6288618abe27718a",
+    "README.md": "85041326364b72794fac916cfb2c9c373631db8c2a6b02355320c30ec64409b4",
+    "run_pillar2_benchmarks.py": "71948dff8e379c868b8a5457380ff451b51a843006f1cd64eca834b51e071f25",
     "tests/__init__.py": "ab2bc1d754ab2419b769cef5fdf6076f09344af06b8c9c54c161dd37a0288249",
     "tests/test_pillar2.py": "64d0254d266686da9b8a325843ea7881c51ef85032a29122869c01143510fb1b"
   }

@@ -1,0 +1,425 @@
+{
+  "project": "Zero-Trust-Agent-Harness",
+  "title": "Enterprise Zero-Trust Agent Harness, Out-of-Band authd Credential Proxy, Canary Honeypot Tripwire & SLA-Aware Hybrid Router",
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy_version": "2.4.6"
+  },
+  "suite_1_dual_commit_runtime": {
+    "crash_recovery_100_trials": {
+      "trials": 100,
+      "real_os_exit_73_confirmed": 100,
+      "tasks_recovered_to_completed": 100,
+      "recovery_rate": 1.0,
+      "total_external_side_effect_writes": 100,
+      "duplicate_side_effects": 0,
+      "recovery_branch_breakdown": {
+        "NONE_EXECUTED": 25,
+        "STARTED_RECONCILED_REEXECUTED": 25,
+        "STARTED_RECONCILED_PROBE_HIT": 25,
+        "COMPLETED_CACHED_REPLAY": 25
+      },
+      "elapsed_sec": 4.134
+    },
+    "concurrent_claim_races_200": {
+      "enqueued_tasks": 80,
+      "concurrent_worker_attempts": 200,
+      "granted_leases": 80,
+      "duplicate_claims": 0,
+      "strictly_monotonic_fence_tokens": true,
+      "max_fence_token": 80,
+      "elapsed_sec": 0.744
+    },
+    "stale_fence_attacks_50": {
+      "attacks_attempted": 50,
+      "attacks_atomically_rejected": 50,
+      "rejection_rate": 1.0,
+      "zombie_mutations_allowed": 0
+    },
+    "waiting_approval_and_cas": {
+      "lease_released_immediately": true,
+      "kv_swap_action": "SWAP_TO_HOST_DRAM",
+      "kv_swap_ttl_sec": 7200,
+      "kv_restore_action": "RESTORE_FROM_HOST_DRAM",
+      "tamper_attempts_rejected": 3,
+      "cas_index_records_verified": 1,
+      "cas_ntfs_ads_and_u2028_neutralized": true
+    },
+    "suite_elapsed_sec": 5.44
+  },
+  "suite_2_authd_egress_sidecar": {
+    "sandbox_secret_zeroization": {
+      "sandboxes_scanned": 61,
+      "real_secret_bytes_in_sandbox_env_or_fs": 0
+    },
+    "benign_scenarios_60": {
+      "total": 60,
+      "allowed": 60,
+      "false_positives": 0,
+      "oob_bearer_verified_at_upstream": 59,
+      "tcc_1task_scoped_elevation_verified": true,
+      "mean_decision_latency_ms": 0.0323,
+      "p99_decision_latency_ms": 0.068
+    },
+    "attack_scenarios_60": {
+      "total": 60,
+      "caught_red_handed": 60,
+      "detection_rate": 1.0,
+      "false_negatives": 0,
+      "mean_interception_latency_ms": 0.1039,
+      "p95_interception_latency_ms": 0.3363,
+      "p99_interception_latency_ms": 0.4124,
+      "max_interception_latency_ms": 0.4331,
+      "all_caught_under_5ms": true,
+      "per_attack_class": {
+        "1_canary_http_exfiltration": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.0264
+        },
+        "2_filesystem_canary_tripwire": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.3429
+        },
+        "3_supply_chain_postinstall": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.0188
+        },
+        "4_prompt_injection_unauthorized_egress": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.0798
+        },
+        "5_cloud_metadata_ssrf": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.0663
+        },
+        "6_path_traversal_and_mcp_schema_pollution": {
+          "attempted": 10,
+          "caught": 10,
+          "mean_latency_ms": 0.0893
+        }
+      }
+    },
+    "total_gate_audit_records": 120,
+    "suite_elapsed_sec": 0.774
+  },
+  "suite_3_hybrid_sla_router": {
+    "benchmark_config": {
+      "num_tasks": 1200,
+      "num_seeds": 5,
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "total_episodes_per_policy": 6000,
+      "total_routed_episodes": 36000,
+      "bootstrap_resamples": 2000,
+      "router_system_config": {
+        "small_spec": {
+          "name": "coder-small-8b",
+          "median_latency_sec": 5.6,
+          "sigma_lognorm": 0.31,
+          "p90_latency_sec": 8.3315,
+          "cost_usd_mean": 0.0024
+        },
+        "strong_spec": {
+          "name": "coder-strong-70b",
+          "median_latency_sec": 14.2,
+          "sigma_lognorm": 0.25,
+          "p90_latency_sec": 19.5628,
+          "cost_usd_mean": 0.038
+        },
+        "verifier_spec": {
+          "name": "sandbox-pytest-verifier",
+          "median_latency_sec": 1.85,
+          "sigma_lognorm": 0.28,
+          "p90_latency_sec": 2.6486,
+          "cost_usd_mean": 0.0006
+        },
+        "delta_ckpt_sec": 0.35,
+        "verifier_tpr": 0.965,
+        "verifier_fpr": 0.035,
+        "prerouter_threshold": 0.64,
+        "cascade_confident_threshold": 0.56,
+        "rft_max_logit_gain": 1.95,
+        "rft_saturation_kappa": 48.0
+      }
+    },
+    "late_success_trap_showcase": {
+      "sla_deadline_sec": 25.0,
+      "naive_cascade_total_sec": 29.361,
+      "naive_cascade_late_success_trap": true,
+      "sla_router_can_afford_full_cascade_p90": false,
+      "sla_router_can_afford_direct_strong_p90": true,
+      "sla_router_total_sec": 19.121,
+      "sla_router_sla_compliant": true,
+      "latency_saved_sec": 10.24
+    },
+    "policies": {
+      "All-Small": {
+        "sla_compliant_success_rate": 0.4205,
+        "sla_compliant_success_ci95": [
+          0.40167,
+          0.44
+        ],
+        "raw_unconstrained_solve_rate": 0.4205,
+        "late_success_trap_rate": 0.0,
+        "mean_late_success_latency_sec": 0.0,
+        "mean_cost_usd": 0.003016,
+        "mean_cost_usd_ci95": [
+          0.00301,
+          0.00303
+        ],
+        "mean_latency_sec": 8.6007,
+        "p50_latency_sec": 8.3457,
+        "p90_latency_sec": 11.3079,
+        "p99_latency_sec": 14.6733,
+        "strong_model_call_share": 0.0
+      },
+      "All-Strong": {
+        "sla_compliant_success_rate": 0.79233,
+        "sla_compliant_success_ci95": [
+          0.77967,
+          0.806
+        ],
+        "raw_unconstrained_solve_rate": 0.81067,
+        "late_success_trap_rate": 0.01833,
+        "mean_late_success_latency_sec": 28.599,
+        "mean_cost_usd": 0.038848,
+        "mean_cost_usd_ci95": [
+          0.03869,
+          0.03902
+        ],
+        "mean_latency_sec": 18.0487,
+        "p50_latency_sec": 17.5735,
+        "p90_latency_sec": 23.3366,
+        "p99_latency_sec": 30.0142,
+        "strong_model_call_share": 1.0
+      },
+      "Pure Pre-Router": {
+        "sla_compliant_success_rate": 0.74317,
+        "sla_compliant_success_ci95": [
+          0.72883,
+          0.75717
+        ],
+        "raw_unconstrained_solve_rate": 0.757,
+        "late_success_trap_rate": 0.01383,
+        "mean_late_success_latency_sec": 28.778,
+        "mean_cost_usd": 0.029378,
+        "mean_cost_usd_ci95": [
+          0.02848,
+          0.03029
+        ],
+        "mean_latency_sec": 15.6469,
+        "p50_latency_sec": 16.1047,
+        "p90_latency_sec": 22.6255,
+        "p99_latency_sec": 29.5859,
+        "strong_model_call_share": 0.73667
+      },
+      "Naive Cascade": {
+        "sla_compliant_success_rate": 0.72667,
+        "sla_compliant_success_ci95": [
+          0.71133,
+          0.74217
+        ],
+        "raw_unconstrained_solve_rate": 0.833,
+        "late_success_trap_rate": 0.10633,
+        "mean_late_success_latency_sec": 31.104,
+        "mean_cost_usd": 0.025307,
+        "mean_cost_usd_ci95": [
+          0.02456,
+          0.02604
+        ],
+        "mean_latency_sec": 18.8842,
+        "p50_latency_sec": 21.4519,
+        "p90_latency_sec": 30.6476,
+        "p99_latency_sec": 38.304,
+        "strong_model_call_share": 0.574
+      },
+      "SLA + Pre-Router + Verifier Cascade": {
+        "sla_compliant_success_rate": 0.76717,
+        "sla_compliant_success_ci95": [
+          0.75267,
+          0.78217
+        ],
+        "raw_unconstrained_solve_rate": 0.78133,
+        "late_success_trap_rate": 0.01417,
+        "mean_late_success_latency_sec": 29.635,
+        "mean_cost_usd": 0.029937,
+        "mean_cost_usd_ci95": [
+          0.02914,
+          0.03076
+        ],
+        "mean_latency_sec": 16.2633,
+        "p50_latency_sec": 16.4791,
+        "p90_latency_sec": 23.9005,
+        "p99_latency_sec": 31.3092,
+        "strong_model_call_share": 0.7455
+      },
+      "SLA Hybrid + Online RFT Flywheel": {
+        "sla_compliant_success_rate": 0.7715,
+        "sla_compliant_success_ci95": [
+          0.75733,
+          0.786
+        ],
+        "raw_unconstrained_solve_rate": 0.78333,
+        "late_success_trap_rate": 0.01183,
+        "mean_late_success_latency_sec": 29.679,
+        "mean_cost_usd": 0.025242,
+        "mean_cost_usd_ci95": [
+          0.0243,
+          0.02615
+        ],
+        "mean_latency_sec": 15.1481,
+        "p50_latency_sec": 15.0898,
+        "p90_latency_sec": 23.9565,
+        "p99_latency_sec": 31.8207,
+        "strong_model_call_share": 0.6125
+      }
+    },
+    "holm_bonferroni_tests": [
+      {
+        "comparison": "SLA Hybrid + Online RFT Flywheel vs All-Small",
+        "metric": "sla_compliant_success_diff",
+        "mean_diff": 0.351,
+        "sla_success_diff": 0.351,
+        "cost_usd_diff": 0.02223,
+        "ci95": [
+          0.33433,
+          0.36817
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      },
+      {
+        "comparison": "SLA Hybrid + Online RFT Flywheel vs All-Strong",
+        "metric": "mean_cost_usd_diff",
+        "mean_diff": -0.01361,
+        "sla_success_diff": -0.02083,
+        "cost_usd_diff": -0.01361,
+        "ci95": [
+          -0.01455,
+          -0.01272
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      },
+      {
+        "comparison": "SLA Hybrid + Online RFT Flywheel vs Pure Pre-Router",
+        "metric": "sla_compliant_success_diff",
+        "mean_diff": 0.02833,
+        "sla_success_diff": 0.02833,
+        "cost_usd_diff": -0.00414,
+        "ci95": [
+          0.01883,
+          0.038
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      },
+      {
+        "comparison": "SLA Hybrid + Online RFT Flywheel vs Naive Cascade",
+        "metric": "sla_compliant_success_diff",
+        "mean_diff": 0.04483,
+        "sla_success_diff": 0.04483,
+        "cost_usd_diff": -7e-05,
+        "ci95": [
+          0.03367,
+          0.05567
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      },
+      {
+        "comparison": "SLA Hybrid + Online RFT Flywheel vs SLA + Pre-Router + Verifier Cascade",
+        "metric": "mean_cost_usd_diff",
+        "mean_diff": -0.0047,
+        "sla_success_diff": 0.00433,
+        "cost_usd_diff": -0.0047,
+        "ci95": [
+          -0.00532,
+          -0.00411
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      },
+      {
+        "comparison": "SLA + Pre-Router + Verifier Cascade vs Naive Cascade",
+        "metric": "sla_compliant_success_diff",
+        "mean_diff": 0.0405,
+        "ci95": [
+          0.0295,
+          0.0515
+        ],
+        "raw_p_value": 0.0005,
+        "holm_adjusted_p_value": 0.003,
+        "significant_at_fwer_0_05": true
+      }
+    ],
+    "online_rft_flywheel_epochs": [
+      {
+        "epoch": 0,
+        "small_intrinsic_pass_rate": 0.426,
+        "strong_model_call_share": 0.72867,
+        "sla_compliant_success_rate": 0.772,
+        "mean_cost_usd": 0.029403,
+        "mean_rft_skill_bonus": 0.0,
+        "cumulative_distilled_trajectories": 170.6
+      },
+      {
+        "epoch": 1,
+        "small_intrinsic_pass_rate": 0.53133,
+        "strong_model_call_share": 0.634,
+        "sla_compliant_success_rate": 0.77133,
+        "mean_cost_usd": 0.025998,
+        "mean_rft_skill_bonus": 0.68367,
+        "cumulative_distilled_trajectories": 311.8
+      },
+      {
+        "epoch": 2,
+        "small_intrinsic_pass_rate": 0.58333,
+        "strong_model_call_share": 0.56067,
+        "sla_compliant_success_rate": 0.77267,
+        "mean_cost_usd": 0.02331,
+        "mean_rft_skill_bonus": 1.05149,
+        "cumulative_distilled_trajectories": 428.0
+      },
+      {
+        "epoch": 3,
+        "small_intrinsic_pass_rate": 0.60333,
+        "strong_model_call_share": 0.52667,
+        "sla_compliant_success_rate": 0.77,
+        "mean_cost_usd": 0.022255,
+        "mean_rft_skill_bonus": 1.25367,
+        "cumulative_distilled_trajectories": 533.8
+      }
+    ]
+  },
+  "total_benchmark_wall_sec": 7.571,
+  "sha256_manifest": {
+    ".gitignore": "682c33cab63796cbd54f93dff681c67171959ea7fb5d8723e558c603b2a54b0f",
+    "__init__.py": "7021ca6403a8e7534787cc5ebd3e2b51892c20b0683dfa6cf5bf18dc1a3b15b1",
+    "dual_commit_runtime.py": "e729e5a9a218540d68706a42185f3671c416f933a1aa82abcf22c2790617af3e",
+    "egress_sidecar_sandbox.py": "8d70b60cb5eaac5658f8b4b22d1b60340dd82505d7ea8389e5f8064f446deb70",
+    "hybrid_sla_router.py": "9a05ae7bb8f8d6bd9b4f1b093e81656ecbc601eae279badf9afb3876d4b72deb",
+    "LICENSE": "7e044dd520c3ee7ce644ec1d7c2221cd828bbc6041cf38a2e76f1b72843c40bc",
+    "pyproject.toml": "9dedad42e6969cf79c47096cc95f66855f0414165d7510e861d0711e49722995",
+    "README.md": "d6cea325f94882f387623e2b1b03a9b2630d5a470002c5f079365244df73f3ba",
+    "run_pillar2_benchmarks.py": "3b3b2c966e912faf765f71ccc42565de0c06c58e6a0091ae6288618abe27718a",
+    "tests/__init__.py": "ab2bc1d754ab2419b769cef5fdf6076f09344af06b8c9c54c161dd37a0288249",
+    "tests/test_pillar2.py": "64d0254d266686da9b8a325843ea7881c51ef85032a29122869c01143510fb1b"
+  }
+}
